@@ -1,12 +1,7 @@
 {
   "rewrites": [
     { "source": "/api/(.*)", "destination": "/api/index.py" }
-  ],
-  "crons": [
-    {
-      "path": "/api/send-batch",
-      "schedule": "*/0 12 * * * *"
-    }
   ]
 }
+
 
