@@ -1,0 +1,5 @@
+flask
+telethon
+supabase
+python-dotenv
+cryptg

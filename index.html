@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Control Bot</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background: #f0f2f5;
+            text-align: center;
+            padding: 40px;
+        }
+        #drop-zone {
+            border: 3px dashed #0088cc;
+            border-radius: 20px;
+            padding: 60px;
+            background: white;
+            width: 60%;
+            margin: 20px auto;
+            cursor: pointer;
+        }
+        select, button {
+            padding: 12px 20px;
+            font-size: 16px;
+            margin: 10px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        .btn-post {
+            background: #28a745;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .btn-post:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+
+<h1>📱 Publicador de Contenido</h1>
+
+<label>Selecciona la sección:</label><br>
+<select id="seccion">
+    <option value="Jóvenes (+18)|14">Jóvenes (+18)</option>
+    <option value="Famosos|6">Famosos</option>
+    <option value="Upskirts JP|7">Upskirts JP</option>
+    <option value="Voyeur|5">Voyeur</option>
+</select>
+
+<div id="drop-zone" onclick="document.getElementById('fileInput').click()">
+    Arrastra aquí tus archivos o carpetas
+    <input type="file" id="fileInput" webkitdirectory directory multiple hidden onchange="handleFiles(this.files)">
+</div>
+
+<hr style="width: 70%; margin: 30px auto;">
+
+<button class="btn-post" onclick="lanzarLote()">⚡ PUBLICAR LOTE</button>
+
+<script>
+async function handleFiles(files) {
+    const [seccion, topicId] = document.getElementById("seccion").value.split("|");
+
+    for (let file of files) {
+        const fd = new FormData();
+        fd.append("file", file);
+        fd.append("seccion", seccion);
+        fd.append("topic_id", topicId);
+
+        await fetch("/api/upload", { method: "POST", body: fd });
+    }
+
+    alert("✅ Archivos subidos al almacén");
+}
+
+async function lanzarLote() {
+    const res = await fetch("/api/send-batch");
+    const data = await res.json();
+    alert(data.message);
+}
+</script>
+
+</body>
+</html>
